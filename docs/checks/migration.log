@@ -1,0 +1,101 @@
+command: python -m alembic upgrade head
+command: python -m alembic downgrade base
+schema: clawhunt_2217_migration
+server_version: 16.16
+vector_extension_installed: None
+vector_extension_available: 0.8.7
+upgrade_exit_code: 0
+upgrade: INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+upgrade: INFO  [alembic.runtime.migration] Will assume transactional DDL.
+alembic_version_after_upgrade: 0001_create_signup_cancel_tables
+table: alembic_version
+  column: version_num character varying
+table: domain_events
+  column: id character varying
+  column: org_id character varying
+  column: site_id character varying
+  column: created_at timestamp with time zone
+  column: created_by character varying
+  column: updated_at timestamp with time zone
+  column: deleted_at timestamp with time zone
+  column: event_type character varying
+  column: aggregate_type character varying
+  column: aggregate_id character varying
+  column: payload jsonb
+  column: occurred_at timestamp with time zone
+  column: published_at timestamp with time zone
+table: event_signups
+  column: id character varying
+  column: org_id character varying
+  column: site_id character varying
+  column: created_at timestamp with time zone
+  column: created_by character varying
+  column: updated_at timestamp with time zone
+  column: deleted_at timestamp with time zone
+  column: event_id character varying
+  column: member_id character varying
+  column: status character varying
+  column: waitlist_seq integer
+  column: checked_in_at timestamp with time zone
+  column: cancelled_at timestamp with time zone
+  column: cancel_reason character varying
+  column: cancel_reason_text text
+table: event_tickets
+  column: id character varying
+  column: org_id character varying
+  column: site_id character varying
+  column: created_at timestamp with time zone
+  column: created_by character varying
+  column: updated_at timestamp with time zone
+  column: deleted_at timestamp with time zone
+  column: signup_id character varying
+  column: event_id character varying
+  column: ticket_no character varying
+  column: qr_token character varying
+  column: status character varying
+  column: issued_at timestamp with time zone
+  column: revoked_at timestamp with time zone
+table: events
+  column: id character varying
+  column: org_id character varying
+  column: site_id character varying
+  column: created_at timestamp with time zone
+  column: created_by character varying
+  column: updated_at timestamp with time zone
+  column: deleted_at timestamp with time zone
+  column: title character varying
+  column: status character varying
+  column: start_at timestamp with time zone
+  column: end_at timestamp with time zone
+  column: capacity integer
+  column: allow_waitlist boolean
+index: alembic_version.alembic_version_pkc CREATE UNIQUE INDEX alembic_version_pkc ON clawhunt_2217_migration.alembic_version USING btree (version_num)
+index: domain_events.domain_events_pkey CREATE UNIQUE INDEX domain_events_pkey ON clawhunt_2217_migration.domain_events USING btree (id)
+index: domain_events.ix_domain_events_aggregate_id CREATE INDEX ix_domain_events_aggregate_id ON clawhunt_2217_migration.domain_events USING btree (aggregate_id)
+index: domain_events.ix_domain_events_event_type CREATE INDEX ix_domain_events_event_type ON clawhunt_2217_migration.domain_events USING btree (event_type)
+index: domain_events.ix_domain_events_org_id CREATE INDEX ix_domain_events_org_id ON clawhunt_2217_migration.domain_events USING btree (org_id)
+index: domain_events.ix_domain_events_site_id CREATE INDEX ix_domain_events_site_id ON clawhunt_2217_migration.domain_events USING btree (site_id)
+index: event_signups.event_signups_pkey CREATE UNIQUE INDEX event_signups_pkey ON clawhunt_2217_migration.event_signups USING btree (id)
+index: event_signups.ix_event_signups_event_id CREATE INDEX ix_event_signups_event_id ON clawhunt_2217_migration.event_signups USING btree (event_id)
+index: event_signups.ix_event_signups_member_id CREATE INDEX ix_event_signups_member_id ON clawhunt_2217_migration.event_signups USING btree (member_id)
+index: event_signups.ix_event_signups_org_id CREATE INDEX ix_event_signups_org_id ON clawhunt_2217_migration.event_signups USING btree (org_id)
+index: event_signups.ix_event_signups_site_id CREATE INDEX ix_event_signups_site_id ON clawhunt_2217_migration.event_signups USING btree (site_id)
+index: event_signups.uq_event_signups_active_member CREATE UNIQUE INDEX uq_event_signups_active_member ON clawhunt_2217_migration.event_signups USING btree (event_id, member_id) WHERE (((status)::text = ANY ((ARRAY['confirmed'::character varying, 'waitlisted'::character varying, 'pending_review'::character varying, 'checked_in'::character varying])::text[])) AND (deleted_at IS NULL))
+index: event_tickets.event_tickets_pkey CREATE UNIQUE INDEX event_tickets_pkey ON clawhunt_2217_migration.event_tickets USING btree (id)
+index: event_tickets.ix_event_tickets_event_id CREATE INDEX ix_event_tickets_event_id ON clawhunt_2217_migration.event_tickets USING btree (event_id)
+index: event_tickets.ix_event_tickets_org_id CREATE INDEX ix_event_tickets_org_id ON clawhunt_2217_migration.event_tickets USING btree (org_id)
+index: event_tickets.ix_event_tickets_signup_id CREATE INDEX ix_event_tickets_signup_id ON clawhunt_2217_migration.event_tickets USING btree (signup_id)
+index: event_tickets.ix_event_tickets_site_id CREATE INDEX ix_event_tickets_site_id ON clawhunt_2217_migration.event_tickets USING btree (site_id)
+index: event_tickets.uq_event_tickets_signup_id CREATE UNIQUE INDEX uq_event_tickets_signup_id ON clawhunt_2217_migration.event_tickets USING btree (signup_id)
+index: events.events_pkey CREATE UNIQUE INDEX events_pkey ON clawhunt_2217_migration.events USING btree (id)
+index: events.ix_events_org_id CREATE INDEX ix_events_org_id ON clawhunt_2217_migration.events USING btree (org_id)
+index: events.ix_events_site_id CREATE INDEX ix_events_site_id ON clawhunt_2217_migration.events USING btree (site_id)
+downgrade_exit_code: 0
+downgrade: INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+downgrade: INFO  [alembic.runtime.migration] Will assume transactional DDL.
+downgrade: INFO  [alembic.runtime.migration] Running downgrade 0001_create_signup_cancel_tables -> , 建表：events / event_signups / event_tickets / domain_events。
+tables_after_downgrade: 0
+reupgrade_exit_code: 0
+reupgrade: INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+reupgrade: INFO  [alembic.runtime.migration] Will assume transactional DDL.
+reupgrade: INFO  [alembic.runtime.migration] Running upgrade  -> 0001_create_signup_cancel_tables, 建表：events / event_signups / event_tickets / domain_events。

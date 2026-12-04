@@ -1,0 +1,205 @@
+{
+  "rows": [
+    {
+      "AC": "AC1",
+      "状态项": "活动开始前 119 分钟取消 confirmed 的 HTTP 状态",
+      "期望值": "409",
+      "实测值": "409",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC1",
+      "状态项": "活动开始前 119 分钟取消 confirmed 的错误码",
+      "期望值": "CANCEL_TOO_LATE",
+      "实测值": "CANCEL_TOO_LATE",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC1",
+      "状态项": "拒绝后报名状态",
+      "期望值": "confirmed",
+      "实测值": "confirmed",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC1",
+      "状态项": "拒绝后已作废电子票数量",
+      "期望值": "0",
+      "实测值": "0",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC1",
+      "状态项": "拒绝后领域事件数量",
+      "期望值": "0",
+      "实测值": "0",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC1",
+      "状态项": "活动开始前 121 分钟取消 confirmed 的 HTTP 状态",
+      "期望值": "200",
+      "实测值": "200",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC1",
+      "状态项": "活动开始前 121 分钟取消后的报名状态",
+      "期望值": "cancelled",
+      "实测值": "cancelled",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC1",
+      "状态项": "返回的取消时限（分钟）",
+      "期望值": "120",
+      "实测值": "120",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC2",
+      "状态项": "取消 confirmed 后电子票 revoked_at 是否非空",
+      "期望值": "yes",
+      "实测值": "yes",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC2",
+      "状态项": "电子票状态",
+      "期望值": "revoked",
+      "实测值": "revoked",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC2",
+      "状态项": "电子票是否仍可用于验票",
+      "期望值": "no",
+      "实测值": "no",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC2",
+      "状态项": "领域事件数量",
+      "期望值": "1",
+      "实测值": "1",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC2",
+      "状态项": "领域事件类型",
+      "期望值": "signup.cancelled",
+      "实测值": "signup.cancelled",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC2",
+      "状态项": "事件载荷 released_seat",
+      "期望值": "true",
+      "实测值": "true",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC2",
+      "状态项": "事件载荷 event_id",
+      "期望值": "event-0001",
+      "实测值": "event-0001",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC2",
+      "状态项": "事件载荷 signup_id",
+      "期望值": "signup-0001",
+      "实测值": "signup-0001",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC2",
+      "状态项": "响应中的 released_seat",
+      "期望值": "true",
+      "实测值": "true",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC2",
+      "状态项": "同事务写入的 cancelled_at / cancel_reason",
+      "期望值": "cancelled_at 非空 / schedule_conflict",
+      "实测值": "cancelled_at 非空 / schedule_conflict",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC3",
+      "状态项": "用他人 signup_id 取消的 HTTP 状态",
+      "期望值": "404",
+      "实测值": "404",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC3",
+      "状态项": "用他人 signup_id 取消的错误码",
+      "期望值": "NOT_FOUND",
+      "实测值": "NOT_FOUND",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC3",
+      "状态项": "他人报名状态未被改动",
+      "期望值": "confirmed",
+      "实测值": "confirmed",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC4",
+      "状态项": "已签到报名取消的 HTTP 状态",
+      "期望值": "409",
+      "实测值": "409",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC4",
+      "状态项": "已签到报名取消的错误码",
+      "期望值": "ALREADY_CHECKED_IN",
+      "实测值": "ALREADY_CHECKED_IN",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC4",
+      "状态项": "已签到报名状态保持不变",
+      "期望值": "checked_in",
+      "实测值": "checked_in",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    },
+    {
+      "AC": "AC4",
+      "状态项": "已签到电子票 revoked_at",
+      "期望值": "None",
+      "实测值": "None",
+      "证据文件": "docs/checks/ac-states.log",
+      "_ok": "yes"
+    }
+  ],
+  "mismatches": 0
+}

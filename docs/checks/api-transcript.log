@@ -1,0 +1,60 @@
+command: python scripts/api_transcript.py
+database_server_version: 16.16
+schema: clawhunt_2217_transcript
+
+# 活动开始前 119 分钟，confirmed 取消（超时）
+frozen_now=2026-12-10T08:01:00+00:00
+POST /api/mini/signups/signup-0001/cancel
+X-Member-Id: member-0001
+request: {"reason": "schedule_conflict"}
+status: 409
+response: {"code": "CANCEL_TOO_LATE", "details": {"cancel_deadline_at": "2026-12-10T08:00:00+00:00", "deadline_minutes": 120, "event_start_at": "2026-12-10T10:00:00+00:00"}, "message": "已确认的报名须在活动开始前 120 分钟（2026-12-10T08:00:00+00:00）之前取消"}
+
+# 活动开始前 121 分钟，confirmed 取消（成功）
+frozen_now=2026-12-10T07:59:00+00:00
+POST /api/mini/signups/signup-0001/cancel
+X-Member-Id: member-0001
+request: {"reason": "schedule_conflict"}
+status: 200
+response: {"cancel_deadline_at": "2026-12-10T08:00:00Z", "cancel_reason": "schedule_conflict", "cancel_reason_text": null, "cancelled_at": "2026-12-10T07:59:00Z", "deadline_minutes": 120, "event_id": "event-0001", "event_start_at": "2026-12-10T10:00:00Z", "released_seat": true, "signup_id": "signup-0001", "status": "cancelled", "ticket_revoked_at": "2026-12-10T07:59:00Z"}
+
+# 同一报名再次取消（已取消）
+frozen_now=2026-12-10T07:59:00+00:00
+POST /api/mini/signups/signup-0001/cancel
+X-Member-Id: member-0001
+request: {"reason": "other", "reason_text": "重复提交"}
+status: 409
+response: {"code": "ALREADY_CANCELLED", "message": "报名已取消"}
+
+# 用他人 signup_id 取消
+frozen_now=2026-12-10T07:59:00+00:00
+POST /api/mini/signups/signup-0001/cancel
+X-Member-Id: member-0002
+request: {"reason": "schedule_conflict"}
+status: 404
+response: {"code": "NOT_FOUND", "message": "报名记录不存在"}
+
+# 取消不存在的 signup_id
+frozen_now=2026-12-10T07:59:00+00:00
+POST /api/mini/signups/signup-9999/cancel
+X-Member-Id: member-0001
+request: {"reason": "schedule_conflict"}
+status: 404
+response: {"code": "NOT_FOUND", "message": "报名记录不存在"}
+
+# 已签到报名取消
+frozen_now=2026-12-10T09:30:00+00:00
+POST /api/mini/signups/signup-0004/cancel
+X-Member-Id: member-0004
+request: {"reason": "schedule_conflict"}
+status: 409
+response: {"code": "ALREADY_CHECKED_IN", "message": "报名已签到，不可取消"}
+
+# 非法 reason 取值
+frozen_now=2026-12-10T09:30:00+00:00
+POST /api/mini/signups/signup-0004/cancel
+X-Member-Id: member-0004
+request: {"reason": "bored"}
+status: 422
+response: {"code": "INVALID_CANCEL_REASON", "message": "reason 只能是 schedule_conflict / no_longer_interested / other"}
+

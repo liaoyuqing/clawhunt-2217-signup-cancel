@@ -1,0 +1,32 @@
+command: python scripts/ac_evidence.py
+database_server_version: 16.16
+schema: clawhunt_2217_evidence
+cancel_deadline_minutes: 120
+AC | 状态项 | 期望值 | 实测值 | 证据文件
+AC1 | 活动开始前 119 分钟取消 confirmed 的 HTTP 状态 | 409 | 409 | docs/checks/ac-states.log
+AC1 | 活动开始前 119 分钟取消 confirmed 的错误码 | CANCEL_TOO_LATE | CANCEL_TOO_LATE | docs/checks/ac-states.log
+AC1 | 拒绝后报名状态 | confirmed | confirmed | docs/checks/ac-states.log
+AC1 | 拒绝后已作废电子票数量 | 0 | 0 | docs/checks/ac-states.log
+AC1 | 拒绝后领域事件数量 | 0 | 0 | docs/checks/ac-states.log
+AC1 | 活动开始前 121 分钟取消 confirmed 的 HTTP 状态 | 200 | 200 | docs/checks/ac-states.log
+AC1 | 活动开始前 121 分钟取消后的报名状态 | cancelled | cancelled | docs/checks/ac-states.log
+AC1 | 返回的取消时限（分钟） | 120 | 120 | docs/checks/ac-states.log
+AC2 | 取消 confirmed 后电子票 revoked_at 是否非空 | yes | yes | docs/checks/ac-states.log
+AC2 | 电子票状态 | revoked | revoked | docs/checks/ac-states.log
+AC2 | 电子票是否仍可用于验票 | no | no | docs/checks/ac-states.log
+AC2 | 领域事件数量 | 1 | 1 | docs/checks/ac-states.log
+AC2 | 领域事件类型 | signup.cancelled | signup.cancelled | docs/checks/ac-states.log
+AC2 | 事件载荷 released_seat | true | true | docs/checks/ac-states.log
+AC2 | 事件载荷 event_id | event-0001 | event-0001 | docs/checks/ac-states.log
+AC2 | 事件载荷 signup_id | signup-0001 | signup-0001 | docs/checks/ac-states.log
+AC2 | 响应中的 released_seat | true | true | docs/checks/ac-states.log
+AC2 | 同事务写入的 cancelled_at / cancel_reason | cancelled_at 非空 / schedule_conflict | cancelled_at 非空 / schedule_conflict | docs/checks/ac-states.log
+AC3 | 用他人 signup_id 取消的 HTTP 状态 | 404 | 404 | docs/checks/ac-states.log
+AC3 | 用他人 signup_id 取消的错误码 | NOT_FOUND | NOT_FOUND | docs/checks/ac-states.log
+AC3 | 他人报名状态未被改动 | confirmed | confirmed | docs/checks/ac-states.log
+AC4 | 已签到报名取消的 HTTP 状态 | 409 | 409 | docs/checks/ac-states.log
+AC4 | 已签到报名取消的错误码 | ALREADY_CHECKED_IN | ALREADY_CHECKED_IN | docs/checks/ac-states.log
+AC4 | 已签到报名状态保持不变 | checked_in | checked_in | docs/checks/ac-states.log
+AC4 | 已签到电子票 revoked_at | None | None | docs/checks/ac-states.log
+assertions: 25
+mismatches: 0
